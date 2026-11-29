@@ -1,0 +1,14 @@
+name: Tierra redesign review checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Tierra source, claims, content, accessibility and assets
+        run: python3 tools/check.py
