@@ -79,3 +79,15 @@ footer p:last-child { padding-bottom: 1rem; }
   .values { grid-template-columns: repeat(3, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Redesign integration: all properties continue to use the governed brand tokens. */
+.tierra-promise{background:var(--surface-alt);border:1px solid var(--rule);padding:var(--space-6);border-radius:var(--radius-lg);margin-top:var(--space-12)}
+.tierra-promise h2{max-width:50rem;font-size:clamp(2rem,4vw,3.5rem);line-height:1.14}
+.tierra-promise .lead{max-width:49rem;line-height:1.7;margin-bottom:var(--space-8)}
+.tierra-promise .kicker{font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+.promise-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);margin-bottom:var(--space-8)}
+.hero{padding-top:var(--space-8);padding-bottom:var(--space-8)}
+.hero-text{max-width:43rem}
+.hero h1{line-height:1.08;max-width:49rem}
+.hero-art{max-width:23rem}
+@media(max-width:48rem){.promise-grid{grid-template-columns:1fr}.tierra-promise{padding:var(--space-4)}}
