@@ -1,0 +1,31 @@
+name: Tierra redesign review checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Tierra source, claims, content, accessibility and assets
+        run: python3 tools/check.py
+      - name: Upload Tierra site preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: tierra-release-review-site
+          retention-days: 14
+          path: |
+            index.html
+            404.html
+            assets/
+            about/
+            contact/
+            trust/
+            vision/
+            assuredforge/
+            privacy/
+            terms/
+            third-party-notices/
